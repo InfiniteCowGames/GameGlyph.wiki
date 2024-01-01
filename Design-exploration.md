@@ -47,9 +47,11 @@
 ```
 {
   "Game": "Kingdomino",
-  "Board": {
-    "Type": "Grid",
-    "Size": "5x5 per player"
+  "Components": {
+    "Tiles": [
+      { "Name": "Castle", "Attributes": ["StartPoint"] },
+      { "Name": "Terrain", "Types": ["Wheat", "Forest", "Water", "Grassland", "Swamp", "Mine"], "Attributes": ["Crown"] }
+    ]
   },
   "Players": {
     "Count": "2 to 4",
@@ -58,7 +60,7 @@
   "Rules": {
     "Setup": {
       "Action": "Distribute",
-      "Object": "StartingTiles",
+      "Object": "Castle",
       "ForEach": "Player"
     },
     "TileDrafting": {
@@ -66,19 +68,57 @@
       "Action": "PickTile"
     },
     "TilePlacement": {
-      "Condition": "MatchTerrain",
-      "Action": "PlaceTile"
+      "AdjacentTo": ["Castle"],
+      "TerrainMatchRequired": true
     }
   },
   "Scoring": {
-    "Method": "Sum",
     "BasedOn": "ConnectedTerrains",
-    "Multiplier": "Crowns"
+    "Multiplier": {
+      "Piece": "Crown",
+      "ValuePerPiece": 1
+    }
   },
   "EndConditions": {
     "RoundsComplete": {
-      "Number": 12,
-      "Action": "EndGame"
+      "Number": 12
+    }
+  }
+}
+```
+
+```
+{
+  "Game": "Tic-Tac-Toe",
+  "Components": {
+    "Board": { "Type": "Grid", "Size": "3x3" },
+    "Symbols": ["X", "O"]
+  },
+  "Players": {
+    "Count": 2,
+    "Symbols": ["X", "O"]
+  },
+  "Rules": {
+    "Setup": {
+      "Action": "Initialize",
+      "Board": "Empty"
+    },
+    "TurnOrder": "Alternating",
+    "Move": {
+      "PlaceSymbol": {
+        "Condition": "EmptyCell",
+        "ChangeBoardState": true
+      }
+    }
+  },
+  "WinConditions": {
+    "LineCompletion": {
+      "Length": 3
+    }
+  },
+  "EndConditions": {
+    "BoardFull": {
+      "Result": "Draw"
     }
   }
 }
