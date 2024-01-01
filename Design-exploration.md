@@ -46,81 +46,110 @@
 
 ```
 {
-  "Game": "Kingdomino",
-  "Components": {
-    "Tiles": [
-      { "Name": "Castle", "Attributes": ["StartPoint"] },
-      { "Name": "Terrain", "Types": ["Wheat", "Forest", "Water", "Grassland", "Swamp", "Mine"], "Attributes": ["Crown"] }
-    ]
-  },
-  "Players": {
-    "Count": "2 to 4",
-    "StartingPiece": "Castle"
-  },
-  "Rules": {
-    "Setup": {
-      "Action": "Distribute",
-      "Object": "Castle",
-      "ForEach": "Player"
+    "Game": "Kingdomino",
+    "Components": {
+        "Tiles": [
+            {
+                "Name": "Castle",
+                "Attributes": [
+                    "StartPoint"
+                ]
+            },
+            {
+                "Name": "Terrain",
+                "Types": [
+                    "Wheat",
+                    "Forest",
+                    "Water",
+                    "Grassland",
+                    "Swamp",
+                    "Mine"
+                ],
+                "Attributes": [
+                    "Crown"
+                ]
+            }
+        ]
     },
-    "TileDrafting": {
-      "Method": "Sequential",
-      "Action": "PickTile"
+    "Players": {
+        "Count": "2 to 4",
+        "StartingPiece": "Castle"
     },
-    "TilePlacement": {
-      "AdjacentTo": ["Castle"],
-      "TerrainMatchRequired": true
+    "Rules": {
+        "Setup": {
+            "Action": "Distribute",
+            "Object": "Castle",
+            "ForEach": "Player"
+        },
+        "TileDrafting": {
+            "Method": "Sequential",
+            "Action": "PickTile"
+        },
+        "TilePlacement": {
+            "AdjacentTo": [
+                "Castle"
+            ],
+            "TerrainMatchRequired": true
+        }
+    },
+    "Scoring": {
+        "BasedOn": "ConnectedTerrains",
+        "Multiplier": {
+            "Piece": "Crown",
+            "ValuePerPiece": 1
+        }
+    },
+    "EndConditions": {
+        "RoundsComplete": {
+            "Number": 12
+        }
     }
-  },
-  "Scoring": {
-    "BasedOn": "ConnectedTerrains",
-    "Multiplier": {
-      "Piece": "Crown",
-      "ValuePerPiece": 1
-    }
-  },
-  "EndConditions": {
-    "RoundsComplete": {
-      "Number": 12
-    }
-  }
 }
 ```
 
 ```
 {
-  "Game": "Tic-Tac-Toe",
-  "Components": {
-    "Board": { "Type": "Grid", "Size": "3x3" },
-    "Symbols": ["X", "O"]
-  },
-  "Players": {
-    "Count": 2,
-    "Symbols": ["X", "O"]
-  },
-  "Rules": {
-    "Setup": {
-      "Action": "Initialize",
-      "Board": "Empty"
+    "Game": "Tic-Tac-Toe",
+    "Components": {
+        "Board": {
+            "Type": "Grid",
+            "Size": "3x3"
+        },
+        "Symbols": [
+            "X",
+            "O"
+        ]
     },
-    "TurnOrder": "Alternating",
-    "Move": {
-      "PlaceSymbol": {
-        "Condition": "EmptyCell",
-        "ChangeBoardState": true
-      }
+    "Players": {
+        "Count": 2,
+        "Symbols": [
+            "X",
+            "O"
+        ]
+    },
+    "Rules": {
+        "Setup": {
+            "Action": "Initialize",
+            "Board": "Empty"
+        },
+        "TurnOrder": "Alternating",
+        "Move": {
+            "PlaceSymbol": {
+                "Condition": "EmptyCell",
+                "ChangeBoardState": true
+            }
+        }
+    },
+    "WinConditions": {
+        "LineCompletion": {
+            "Length": 3
+        }
+    },
+    "EndConditions": {
+        "BoardFull": {
+            "Result": "Draw"
+        }
     }
-  },
-  "WinConditions": {
-    "LineCompletion": {
-      "Length": 3
-    }
-  },
-  "EndConditions": {
-    "BoardFull": {
-      "Result": "Draw"
-    }
-  }
 }
 
 ```
