@@ -72,7 +72,8 @@
         ]
     },
     "Players": {
-        "Count": "2 to 4",
+        "min": "2",
+        "max": "4",
         "StartingPiece": "Castle"
     },
     "Rules": {
