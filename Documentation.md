@@ -31,24 +31,30 @@ Get comfortable with a tool that has JSON highlighting and auto-formatting. I re
 GameGlyph uses JSON as the organizational structure.
 
 ### Game Configuration
-#### Name: The name for the game, this will be used throughout the code to reference the game. Does not have any special keywords
-#### Players: Describes the player configuration.
+#### Name
+A string that describes the name for the game, this will be used throughout the code to reference the game. Does not have any special syntax or semantics.
 
-Supported properties
+#### Players
+A map type that describes the player configuration.
 
 | Name     | Description|
 | -------- | ------- |
 | min      | Single value describing the required minimum amount of players to play the game. The game will not start if the platform has lobby support and this value is not met. |
 | max      | Single integer value describing the maximum number of players the game supports |
-| features | |
+| features | Array like property. High level, this installs features for the player object. Supports the values "name", "score", "hand" |
 
 
+### Player features
 
+| Name     | Description|
+| -------- | ------- |
+| name     | Allows the player object to have a name. This will be used as the display for the player and allows the player to pick a name in platforms that support it. |
+| score    | Allows the player to have a score. This is used by the "Scoring" section of the JSON |
+| hand     | Allows the player to have storage that can be referenced by the "From" and "To" keywords in the "Action" structure. |
 
-### Player Settings
-Describe player-related settings, such as player features.
 ### Components
-Detail the various components like terrains and pieces, including their properties and roles in the game.
+#### Board
+
 ### Board Configuration
 Outline the configuration of the game board, including dimensions and grid type.
 ### Game Rules
