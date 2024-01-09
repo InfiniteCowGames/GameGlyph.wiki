@@ -1,0 +1,82 @@
+# GameGlyph JSON DSL Documentation
+
+## Table of Contents
+1. [Introduction](#introduction)
+2. [Getting Started](#getting-started)
+3. [DSL Structure](#dsl-structure)
+   - [Game Configuration](#game-configuration)
+   - [Player Settings](#player-settings)
+   - [Components](#components)
+   - [Board Configuration](#board-configuration)
+   - [Game Rules](#game-rules)
+   - [Game Setup](#game-setup)
+4. [Example Usage](#example-usage)
+   - [Simple Game Example](#simple-game-example)
+   - [Advanced Game Example](#advanced-game-example)
+5. [Best Practices](#best-practices)
+6. [Versioning and Changelog](#versioning-and-changelog)
+7. [FAQ](#faq)
+8. [Troubleshooting](#troubleshooting)
+9. [Feedback and Contributions](#feedback-and-contributions)
+
+## Introduction
+
+The purpose of GameGlyph is to provide a programming language and platform agnostic way of describing a game. Because games can be extremely complex, GameGlyph is starting with simple turn-based board games. The intended audience are game developers in general but an emphasis has been made to make it easy for game designers as well. The applications of GameGlyph is to automatically generate the necessary project/code in different platforms with the given game definition. Initial supported platforms will be Unity, Typescript and the Infinite Cow Games platform (since this is my initial pipeline to produce games).
+
+## Getting Started
+Get comfortable with a tool that has JSON highlighting and auto-formatting. I recommend visual studio code since its very lightweight and has JSON formatting and validating out-of-the-box.
+
+## DSL Structure
+
+GameGlyph uses JSON as the organizational structure.
+
+### Game Configuration
+#### Name: The name for the game, this will be used throughout the code to reference the game. Does not have any special keywords
+#### Players: Describes the player configuration.
+
+Supported properties
+
+| Name     | Description|
+| -------- | ------- |
+| min      | Single value describing the required minimum amount of players to play the game. The game will not start if the platform has lobby support and this value is not met. |
+| max      | Single integer value describing the maximum number of players the game supports |
+| features | |
+
+
+
+
+### Player Settings
+Describe player-related settings, such as player features.
+### Components
+Detail the various components like terrains and pieces, including their properties and roles in the game.
+### Board Configuration
+Outline the configuration of the game board, including dimensions and grid type.
+### Game Rules
+Discuss the rules section, explaining turn sequences, actions, end conditions, and scoring.
+### Game Setup
+Describe the setup actions and how to initialize a game using the DSL.
+
+## Example Usage
+### Simple Game Example
+Show a simple game configuration example, explaining each part of the DSL used.
+### Advanced Game Example
+Provide a more complex example to demonstrate advanced features of the DSL.
+
+## Best Practices
+Share best practices for using the DSL efficiently, including tips on optimizing game design and avoiding common pitfalls.
+
+## Versioning and Changelog
+Document the versioning strategy and maintain a changelog for tracking changes and updates to the DSL.
+
+## FAQ
+Answer frequently asked questions about the DSL, its usage, limitations, and troubleshooting.
+
+## Troubleshooting
+Provide a guide for common issues users might encounter and how to resolve them.
+
+## Feedback and Contributions
+Explain how users can provide feedback or contribute to the DSL, including guidelines for contributions and contact information.
+
+---
+
+Remember to update the documentation regularly as the DSL evolves. Good documentation is key to user adoption and effective use of your DSL.
