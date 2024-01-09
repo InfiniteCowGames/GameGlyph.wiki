@@ -55,8 +55,16 @@ A map type that describes the player configuration.
 ### Components
 #### Board
 
+Signals the game that a board will be used. This section configures it.
+
 ### Board Configuration
-Outline the configuration of the game board, including dimensions and grid type.
+
+| Name     | Description|
+| -------- | ------- |
+| width | Single string value describing how many columns does the board have |
+| height | Single string value describing how many rows does the board have  |
+| gridType | Can be "Squares" or "Hexagonal" |
+
 ### Game Rules
 Discuss the rules section, explaining turn sequences, actions, end conditions, and scoring.
 ### Game Setup
