@@ -65,7 +65,15 @@ Signals the game that a board will be used. This section configures it.
 | height | Single string value describing how many rows does the board have  |
 | gridType | Can be "Squares" or "Hexagonal" |
 
+#### Pieces
+
 ### Game Rules
+#### Metadata
+#### Gameplay
+#### EndCondition
+#### Scoring
+#### Setup
+
 Discuss the rules section, explaining turn sequences, actions, end conditions, and scoring.
 ### Game Setup
 Describe the setup actions and how to initialize a game using the DSL.
