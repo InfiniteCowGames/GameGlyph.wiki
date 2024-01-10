@@ -44,7 +44,7 @@ A map type that describes the player configuration.
 | features | Array like property. High level, this installs features for the player object. Supports the values "name", "score", "hand" |
 
 
-### Player features
+##### Player features
 
 | Name     | Description|
 | -------- | ------- |
@@ -57,7 +57,7 @@ A map type that describes the player configuration.
 
 Signals the game that a board will be used. This section configures it.
 
-### Board Configuration
+##### Board Configuration
 
 | Name     | Description|
 | -------- | ------- |
@@ -66,6 +66,40 @@ Signals the game that a board will be used. This section configures it.
 | gridType | Can be "Squares" or "Hexagonal" |
 
 #### Pieces
+An array of valid piece types. These are meant to represent the visual components in the game, they usually have interactable features between the player and the game.
+
+Supported types
+
+| Name     | Description|
+| -------- | ------- |
+| StartPiece | Describes a piece the player is allowed to have from the start of the game. Allows setup actions to interact with this piece. |
+| Domino     | A rectangular piece composed of 2 connected squares. Each square can have it's own set of properties  |
+
+StartPiece properties
+
+| Name     | Description|
+| -------- | ------- |
+| name     | Can be used as an identifier by actions. |
+| color    | Visual color override. Default is white  |
+| backgroundImg | The background image name that will be used when displaying this piece  |
+| shape    | The shape that this piece will have. Default is Sprite  |
+
+
+Domino properties
+
+| Name     | Description|
+| -------- | ------- |
+| left | Map like structure that has properties. |
+| right | Map like structure that has properties. |
+
+Domino->left & right properties
+
+| Name     | Description|
+| -------- | ------- |
+| Terrain | Can reference any structure of Type "Terrain". The value has to match the "Name" of the terrain. |
+| Attributes | Map like structure that can be used to store arbitrary data to be used by Actions or Scoring multiplier sub-sections |
+
+
 
 ### Game Rules
 #### Metadata
