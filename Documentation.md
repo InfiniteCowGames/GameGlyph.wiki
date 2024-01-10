@@ -104,6 +104,15 @@ Domino->left & right properties
 
 ### Game Rules
 #### Metadata
+Sub-section of the "Rules" key that allows configuring objects that can be used by all the different rules sub-sections.
+
+Supported sub-sections
+
+| Name         | Description |
+| --------     | -------     |
+| Components   | Map like structure that accepts "type", "name" and "backgroundImg" |
+| Turn actions | Map like structure that accepts "id", "action", "from", "amount", "visibleTo"  |
+
 #### Gameplay
 #### EndCondition
 #### Scoring
