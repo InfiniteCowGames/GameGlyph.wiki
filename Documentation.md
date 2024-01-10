@@ -53,6 +53,7 @@ A map type that describes the player configuration.
 | hand     | Allows the player to have storage that can be referenced by the "From" and "To" keywords in the "Action" structure. |
 
 ### Components
+
 #### Board
 
 Signals the game that a board will be used. This section configures it.
