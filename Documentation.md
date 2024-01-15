@@ -6,6 +6,7 @@
 3. [DSL Structure](#dsl-structure)
    - [Game Configuration](#game-configuration)
    - [Player Settings](#player-settings)
+   - [Actions](#actions)
    - [Components](#components)
    - [Board Configuration](#board-configuration)
    - [Game Rules](#game-rules)
@@ -51,6 +52,16 @@ A map type that describes the player configuration.
 | name     | Allows the player object to have a name. This will be used as the display for the player and allows the player to pick a name in platforms that support it. |
 | score    | Allows the player to have a score. This is used by the "Scoring" section of the JSON |
 | hand     | Allows the player to have storage that can be referenced by the "From" and "To" keywords in the "Action" structure. |
+
+### Actions
+
+#### Available actions
+
+##### Setup actions
+* "CreateDeck", "Distribute", "RunOnce".
+
+##### Turn actions
+*  "DrawAndDisplay", "SelectPiece", "PlacePiece"
 
 ### Components
 
