@@ -55,12 +55,10 @@ A map type that describes the player configuration.
 
 ### Actions
 
-#### Available actions
-
-##### Setup actions
+#### Setup actions
 * "CreateDeck", "Distribute", "RunOnce".
 
-##### Turn actions
+#### Turn actions
 *  "DrawAndDisplay", "SelectPiece", "PlacePiece"
 
 ### Components
