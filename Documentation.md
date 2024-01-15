@@ -56,7 +56,7 @@ A map type that describes the player configuration.
 ### Actions
 
 #### Setup actions
-* "CreateDeck", "Distribute", "RunOnce".
+* "CreateDrawPile", "Distribute", "RunOnce".
 
 #### Turn actions
 *  "DrawAndDisplay", "SelectPiece", "PlacePiece"
