@@ -144,7 +144,53 @@ Describe the setup actions and how to initialize a game using the DSL.
 
 ## Example Usage
 ### Simple Game Example
-Show a simple game configuration example, explaining each part of the DSL used.
+
+```
+{
+    "Game": "Magical Realms",
+    "Components": {
+        "Tiles": [
+            {
+                "Name": "Castle",
+                "Attributes": [
+                    "StartPoint"
+                ]
+            },
+            {
+                "Name": "Terrain",
+                "Types": [
+                    "Wheat",
+                    "Forest",
+                    "Water",
+                    "Grassland",
+                    "Swamp",
+                    "Mine"
+                ],
+                "Attributes": [
+                    "Crown"
+                ]
+            }
+        ]
+    },
+    "Players": {
+        "min": "2",
+        "max": "4",
+        "features": [
+            "name",
+            "hand"
+        ]
+    },
+    "PlayerTurnSequence": {
+        "Sequence": "singleTurnAtATime"
+    },
+    "Board": {
+        "width": "6",
+        "height": "6",
+        "gridType": "squares"
+    }
+}
+```
+
 ### Advanced Game Example
 Provide a more complex example to demonstrate advanced features of the DSL.
 
