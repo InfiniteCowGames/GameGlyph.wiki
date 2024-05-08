@@ -112,6 +112,17 @@ Domino->left & right properties
 
 
 ### Game Rules
+
+#### PlayerTurnSequence
+A key-value pair configuration that allows configuring the turn sequence for the game.
+
+| Name     | Description|
+| -------- | ------- |
+| Sequence | Single string value. One of "singleTurnAtATime", "simultaneousTurns" |
+| BeforeTurn | |
+| Turn | |
+| AfterTurn | |
+
 #### Metadata
 Sub-section of the "Rules" key that allows configuring objects that can be used by all the different rules sub-sections.
 
