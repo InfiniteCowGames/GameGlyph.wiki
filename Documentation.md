@@ -149,25 +149,27 @@ Describe the setup actions and how to initialize a game using the DSL.
 {
     "Game": "Magical Realms",
     "Components": {
-        "Tiles": [
+        "Interactables": [
             {
-                "Name": "Castle",
-                "Attributes": [
-                    "StartPoint"
+                "Id": "Terrain",
+                "Types": [
+                    "CelestialGrassland",
+                    "EnchantedForest",
+                    "MysticMountains",
+                    "ArcaneDesert",
+                    "ShadowyLands",
+                    "ElementalOcean"
                 ]
             },
             {
-                "Name": "Terrain",
+                "Id": "Spells",
                 "Types": [
-                    "Wheat",
-                    "Forest",
-                    "Water",
-                    "Grassland",
-                    "Swamp",
-                    "Mine"
-                ],
-                "Attributes": [
-                    "Crown"
+                    "CelestialGrassland",
+                    "EnchantedForest",
+                    "MysticMountains",
+                    "ArcaneDesert",
+                    "ShadowyLands",
+                    "ElementalOcean"
                 ]
             }
         ]
@@ -181,12 +183,90 @@ Describe the setup actions and how to initialize a game using the DSL.
         ]
     },
     "PlayerTurnSequence": {
-        "Sequence": "singleTurnAtATime"
+        "Sequence": "progressive"
     },
     "Board": {
         "width": "6",
         "height": "6",
         "gridType": "squares"
+    },
+    "Rules": {
+        "Setup": [
+            {
+                "Action": "Distribute",
+                "Object": "Tiles",
+                "From": "TileDeck",
+                "To": "Hand",
+                "Count": "2",
+                "ForEach": "Player",
+                "Order": "3"
+            },
+            {
+                "Id": "TileDeck",
+                "Action": "CreatePile",
+                "Type": [
+                    "Terrain"
+                ],
+                "Distribution": {
+                    "AllEqual": "7"
+                },
+                "Order": "1"
+            },
+            {
+                "Id": "SpellPile",
+                "Action": "CreatePile",
+                "Type": "Spells",
+                "Distribution": {
+                    "AllEqual": "6"
+                },
+                "Order": "2"
+            },
+            {
+                "Action": "RunOnce",
+                "Run": {
+                    "Action": "Distribute",
+                    "Object": "Tiles",
+                    "From": "TileDeck",
+                    "To": "Board",
+                    "Distribution": {
+                        "Random": "true",
+                        "Repeat": "5"
+                    }
+                },
+                "Order": "4"
+            },
+            {
+                "Action": "PickStartingPlayer",
+                "Method": {
+                    "Dice": {
+                        "min": "1",
+                        "max": "20"
+                    }
+                }
+            }
+        ],
+        "TileDrafting": {
+            "Method": "Sequential",
+            "Action": "PickTile"
+        },
+        "TilePlacement": {
+            "AdjacentTo": [
+                "Castle"
+            ],
+            "TerrainMatchRequired": true
+        }
+    },
+    "Scoring": {
+        "BasedOn": "ConnectedTerrains",
+        "Multiplier": {
+            "Piece": "Crown",
+            "ValuePerPiece": 1
+        }
+    },
+    "EndConditions": {
+        "RoundsComplete": {
+            "Number": 12
+        }
     }
 }
 ```
