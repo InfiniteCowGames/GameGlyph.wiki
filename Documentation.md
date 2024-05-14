@@ -175,8 +175,8 @@ Describe the setup actions and how to initialize a game using the DSL.
         ]
     },
     "Players": {
-        "min": "2",
-        "max": "4",
+        "min": 2,
+        "max": 4,
         "features": [
             "name",
             "hand"
@@ -184,12 +184,12 @@ Describe the setup actions and how to initialize a game using the DSL.
     },
     "PlayerTurnSequence": {
         "Sequence": "progressive",
-        "AvailableActionPointsPerTurn": "1"
+        "AvailableActionPointsPerTurn": 1
     },
-    "PlayerActions": {},
+    "PlayerActions": [],
     "Board": {
-        "width": "6",
-        "height": "6",
+        "width": 6,
+        "height": 6,
         "gridType": "squares"
     },
     "Rules": {
@@ -199,65 +199,64 @@ Describe the setup actions and how to initialize a game using the DSL.
                 "Action": "Draw",
                 "From": "TileDeck",
                 "To": "Hand",
-                "ActionPointsConsumed": "1"
+                "ActionPointsConsumed": 1
             },
             {
                 "id": "DrawSpell",
                 "Action": "Draw",
                 "From": "SpellDeck",
                 "To": "SpellsFound",
-                "ActionPointsConsumed": "1"
+                "ActionPointsConsumed": 1
             },
             {
+                "id": "Put",
                 "Action": "Put",
                 "From": "Hand",
                 "To": "Board",
                 "Validate": "IdMatch",
-                "ActionPointsConsumed": "1"
+                "ActionPointsConsumed": 1
             }
         ],
         "Setup": [
             {
+                "id": "DistributeTiles",
                 "Action": "Distribute",
                 "Object": "Tiles",
                 "From": "TileDeck",
                 "To": "Hand",
-                "Count": "2",
+                "Count": 2,
                 "ForEach": "Player",
-                "Order": "3"
+                "Order": 3
             },
             {
-                "Id": "TileDeck",
+                "id": "TileDeck",
                 "Action": "CreatePile",
-                "Type": [
-                    "Terrain"
-                ],
+                "Type": "Terrain",
                 "Distribution": {
-                    "AllEqual": "7"
+                    "AllEqual": 7
                 },
-                "Order": "1"
+                "Order": 1
             },
             {
-                "Id": "SpellsFound",
+                "id": "SpellsFound",
                 "Action": "CreateGoalList",
-                "Type": [
-                    "Spells"
-                ],
+                "Type": "Spells",
                 "Distribution": {
-                    "AllEqual": "1"
+                    "AllEqual": 1
                 },
-                "Order": "1"
+                "Order": 1
             },
             {
-                "Id": "SpellPile",
+                "id": "SpellPile",
                 "Action": "CreatePile",
                 "Type": "Spells",
                 "Distribution": {
-                    "AllEqual": "6"
+                    "AllEqual": 6
                 },
-                "Order": "2"
+                "Order": 2
             },
             {
+                "id": "InitialTileDistribution",
                 "Action": "RunOnce",
                 "Run": {
                     "Action": "Distribute",
@@ -265,18 +264,19 @@ Describe the setup actions and how to initialize a game using the DSL.
                     "From": "TileDeck",
                     "To": "Board",
                     "Distribution": {
-                        "Random": "true",
-                        "Repeat": "5"
+                        "Random": true,
+                        "Repeat": 5
                     }
                 },
-                "Order": "4"
+                "Order": 4
             },
             {
+                "id": "PickStartingPlayer",
                 "Action": "PickStartingPlayer",
                 "Method": {
                     "Dice": {
-                        "min": "1",
-                        "max": "20"
+                        "min": 1,
+                        "max": 20
                     }
                 }
             }
