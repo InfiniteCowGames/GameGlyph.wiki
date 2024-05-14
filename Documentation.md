@@ -183,14 +183,39 @@ Describe the setup actions and how to initialize a game using the DSL.
         ]
     },
     "PlayerTurnSequence": {
-        "Sequence": "progressive"
+        "Sequence": "progressive",
+        "AvailableActionPointsPerTurn": "1"
     },
+    "PlayerActions": {},
     "Board": {
         "width": "6",
         "height": "6",
         "gridType": "squares"
     },
     "Rules": {
+        "Actions": [
+            {
+                "id": "DrawTile",
+                "Action": "Draw",
+                "From": "TileDeck",
+                "To": "Hand",
+                "ActionPointsConsumed": "1"
+            },
+            {
+                "id": "DrawSpell",
+                "Action": "Draw",
+                "From": "SpellDeck",
+                "To": "SpellsFound",
+                "ActionPointsConsumed": "1"
+            },
+            {
+                "Action": "Put",
+                "From": "Hand",
+                "To": "Board",
+                "Validate": "IdMatch",
+                "ActionPointsConsumed": "1"
+            }
+        ],
         "Setup": [
             {
                 "Action": "Distribute",
@@ -209,6 +234,17 @@ Describe the setup actions and how to initialize a game using the DSL.
                 ],
                 "Distribution": {
                     "AllEqual": "7"
+                },
+                "Order": "1"
+            },
+            {
+                "Id": "SpellsFound",
+                "Action": "CreateGoalList",
+                "Type": [
+                    "Spells"
+                ],
+                "Distribution": {
+                    "AllEqual": "1"
                 },
                 "Order": "1"
             },
@@ -244,28 +280,15 @@ Describe the setup actions and how to initialize a game using the DSL.
                     }
                 }
             }
-        ],
-        "TileDrafting": {
-            "Method": "Sequential",
-            "Action": "PickTile"
-        },
-        "TilePlacement": {
-            "AdjacentTo": [
-                "Castle"
-            ],
-            "TerrainMatchRequired": true
-        }
+        ]
     },
     "Scoring": {
-        "BasedOn": "ConnectedTerrains",
-        "Multiplier": {
-            "Piece": "Crown",
-            "ValuePerPiece": 1
-        }
+        "BasedOn": "SimpleCount",
+        "From": "SpellsFound"
     },
     "EndConditions": {
-        "RoundsComplete": {
-            "Number": 12
+        "AnyPlayerCompletesAllGoals": {
+            "From": "SpellsFound"
         }
     }
 }
